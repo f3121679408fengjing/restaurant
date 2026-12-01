@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小岩・食彩堂</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #201914;
+    color: white;
+    font-family: sans-serif;
+    text-align: center;
+}
+header {
+    background: #181310;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+header h2 {
+    color: #e7c58d;
+    margin: 0;
+}
+button, .btn {
+    background: #a52b28;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+}
+.hero {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #51251d, #181310);
+}
+.hero h1 {
+    color: #e7c58d;
+    font-size: 36px;
+}
+.menu {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+.menu h2 {
+    color: #e7c58d;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.dish {
+    background: #342a22;
+    border-radius: 15px;
+    overflow: hidden;
+    padding-bottom: 20px;
+}
+.dish img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.price {
+    color: #e7c58d;
+    font-size: 22px;
+}
+.info {
+    background: #342a22;
+    padding: 40px 20px;
+}
+footer {
+    padding: 30px;
+    color: #e7c58d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>小岩・风景</h2>
+    <button id="language" onclick="changeLanguage()">日本語</button>
+</header>
+
+<section class="hero">
+    <p>KOIWA CHINESE RESTAURANT</p >
+    <h1 id="welcome">地道中国味，相聚在小岩</h1>
+    <p id="intro">中餐 · 酒水 · KTV · 私人包厢</p >
+    <button id="reserve" onclick="reserveTable()">立即预约</button>
+</section>
+
+<section class="menu">
+    <h2 id="menuTitle">特色菜单</h2>
+
+    <div class="grid">
+
+        <div class="dish">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="肉料理示意图">
+            <h3 id="dish1">红烧肉</h3>
+            <div class="price">¥1,280</div>
+        </div>
+
+        <div class="dish">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="蔬菜料理示意图">
+            <h3 id="dish2">麻婆豆腐</h3>
+            <div class="price">¥980</div>
+        </div>
+
+        <div class="dish">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" alt="烧烤料理示意图">
+            <h3 id="dish3">羊肉串</h3>
+            <div class="price">¥180</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="info">
+    <h2 id="infoTitle">店铺信息</h2>
+    <p id="address">地区：东京都江户川区小岩</p >
+    <p id="hours">营业时间：17:00～次日02:00</p >
+
+    <a class="btn" id="map"
+       href=" "
+       target="_blank" rel="noopener">
+       地图导航
+    </a >
+</section>
+
+<footer>
+    <p>小岩・风景</p >
+    <p id="demo">虚构餐厅 · 网站演示作品</p >
+    <p>© 2026 KOIWA RESTAURANT</p >
+</footer>
+
+<script>
+let japanese = false;
+
+function changeLanguage() {
+    japanese = !japanese;
+
+    document.documentElement.lang =
+        japanese ? "ja" : "zh-CN";
+
+    const words = {
+        language: ["日本語", "中文"],
+        welcome: ["地道中国味，相聚在小岩", "小岩で味わう本格中華"],
+        intro: ["中餐 · 酒水 · KTV · 私人包厢", "中華料理・お酒・カラオケ・個室"],
+        reserve: ["立即预约", "ご予約"],
+        menuTitle: ["特色菜单", "おすすめ料理"],
+        dish1: ["红烧肉", "豚の角煮"],
+        dish2: ["麻婆豆腐", "麻婆豆腐"],
+        dish3: ["羊肉串", "ラム肉の串焼き"],
+        infoTitle: ["店铺信息", "店舗情報"],
+        address: ["地区：东京都江户川区小岩", "エリア：東京都江戸川区小岩"],
+        hours: ["营业时间：17:00～次日02:00", "営業時間：17:00～翌02:00"],
+        map: ["地图导航", "地図を見る"],
+        demo: ["虚构餐厅 · 网站演示作品", "架空の店舗・デモサイト"]
+    };
+
+    for (let id in words) {
+        document.getElementById(id).textContent =
+            words[id][japanese ? 1 : 0];
+    }
+}
+
+function reserveTable() {
+    alert(japanese
+        ? "デモサイトのため、実際の予約はできません。"
+        : "这是演示网站，暂时不接受真实预约。");
+}
+</script>
+
+</body>
+</html>
